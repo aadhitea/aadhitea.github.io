@@ -1,770 +1,1199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditi Chandrakar | Risk Analytics</title>
+    <title>Aditi Chandrakar | Credit & Fraud Risk Analytics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Bebas Neue for bold poster headers, Inter for clean body text -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
-        /* --- THEME VARIABLES --- */
+        /* --- MARINE WATERCOLOR THEME TOKENS --- */
         :root {
-            --bg-color: #F7F5ED; /* Whale Image Cream */
-            --text-main: #1C2E4A; /* Turtle Poster Navy */
-            --accent-blue: #2E5BFF; /* Vibrant Blue for CTAs */
-            --text-muted: #5A6B82;
-            --border-color: #D1D5DB;
-            --white: #FFFFFF;
-            --font-heading: 'Bebas Neue', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --font-mono: 'Space Mono', monospace;
+            --paper-cream: #F8F6F1;
+            --paper-pure: #FFFFFF;
+            --paper-wash: #F1F4F8;
+            --indigo-deep: #243B5A;
+            --indigo-whale: #3C587A;
+            --slate-blue: #5B7FA6;
+            --mist-blue: #8FAAC8;
+            --sky-tint: #DCE6F2;
+            --hairline: #D6DFEA;
+            --ink-primary: #1F2D3D;
+            --ink-secondary: #485B70;
+            --ink-muted: #6E8299;
         }
 
-        /* --- RESET & BASIC SETUP --- */
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
         }
 
         body {
-            font-family: var(--font-body);
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--paper-cream);
+            color: var(--ink-primary);
             overflow-x: hidden;
-            /* Subtle wave pattern background */
-            background-image: radial-gradient(var(--border-color) 1px, transparent 0);
-            background-size: 40px 40px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            font-weight: normal;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', serif;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        .font-handwritten {
+            font-family: 'Patrick Hand', cursive;
         }
 
-        /* Halftone Pattern Utility (Like the Turtle Poster) */
-        .halftone {
-            background-image: radial-gradient(var(--text-main) 1.5px, transparent 1.5px);
-            background-size: 10px 10px;
+        .font-mono-tech {
+            font-family: 'Space Mono', monospace;
         }
 
-        /* --- LAYOUT CONTAINERS --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        /* --- WATERCOLOR PAPER TEXTURE & FLOATING WASH BLOBS --- */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
         }
 
-        /* --- ANIMATIONS --- */
+        .watercolor-ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .wash-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.16;
+            animation: driftWash 24s infinite ease-in-out alternate;
+        }
+
+        .wash-blob-1 {
+            top: -8%;
+            right: -6%;
+            width: 44vw;
+            height: 44vw;
+            background: radial-gradient(circle, #5B7FA6 0%, #8FAAC8 65%, transparent 100%);
+        }
+
+        .wash-blob-2 {
+            top: 38%;
+            left: -10%;
+            width: 38vw;
+            height: 38vw;
+            background: radial-gradient(circle, #3C587A 0%, #8FAAC8 70%, transparent 100%);
+            animation-delay: -8s;
+        }
+
+        .wash-blob-3 {
+            bottom: -12%;
+            right: 12%;
+            width: 48vw;
+            height: 48vw;
+            background: radial-gradient(circle, #5B7FA6 0%, #DCE6F2 75%, transparent 100%);
+            animation-delay: -15s;
+        }
+
+        @keyframes driftWash {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(28px, -24px) scale(1.07); }
+        }
+
+        /* --- HERO WHALE & SPARKLE ANIMATIONS --- */
+        .whale-swim {
+            animation: whaleFloat 7.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes whaleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(-1.2deg); }
+        }
+
+        .twinkle-slow {
+            animation: starTwinkle 4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .twinkle-delayed {
+            animation: starTwinkle 4.8s ease-in-out 1.6s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.75); }
+        }
+
+        .sharks-orbit {
+            animation: gentleOrbit 18s ease-in-out infinite alternate;
+            transform-origin: 180px 180px;
+        }
+
+        @keyframes gentleOrbit {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        /* --- EDITORIAL WATERCOLOR CARDS --- */
+        .watercolor-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--hairline);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px -12px rgba(36, 59, 90, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .watercolor-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--mist-blue);
+            box-shadow: 0 18px 38px -12px rgba(36, 59, 90, 0.14);
+        }
+
+        /* --- HAND-LETTERED OUTLINE EFFECT (FROM IMAGE 1) --- */
+        .hand-lettered-title {
+            color: #3C587A;
+            letter-spacing: 0.04em;
+            text-shadow: 0 2px 12px rgba(91, 127, 166, 0.16);
+        }
+
+        /* --- SCROLL REVEAL --- */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* --- 1. TOP ROW (Logo & Nav) --- */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            border-bottom: 3px solid var(--text-main);
-            position: sticky;
-            top: 0;
-            background-color: rgba(247, 245, 237, 0.95);
+        /* --- CUSTOM TOAST NOTIFICATION --- */
+        #copy-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
             z-index: 100;
-            backdrop-filter: blur(5px);
+            background: #243B5A;
+            color: #F8F6F1;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            box-shadow: 0 10px 25px rgba(36, 59, 90, 0.25);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
         }
 
-        .logo {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            background: var(--text-main);
-            color: var(--bg-color);
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-blue);
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-        }
-
-        .cta-top {
-            background-color: var(--text-main);
-            color: var(--white);
-            padding: 10px 20px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-        }
-
-        .cta-top:hover {
-            background-color: var(--accent-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(46, 91, 255, 0.3);
-        }
-
-        /* --- 2. HERO SECTION --- */
-        .hero {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
-            padding: 80px 0;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-text h1 {
-            font-size: 7rem;
-            line-height: 0.85;
-            margin-bottom: 20px;
-            letter-spacing: 0px;
-            color: var(--text-main);
-        }
-
-        .hero-text h1 .highlight {
-            color: var(--accent-blue);
-            /* Outline text effect like the "BRO" poster */
-            -webkit-text-stroke: 2px var(--text-main);
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            font-weight: 400;
-            margin-bottom: 30px;
-            max-width: 90%;
-            color: var(--text-muted);
-            border-left: 4px solid var(--accent-blue);
-            padding-left: 15px;
-        }
-
-        .hero-image-container {
-            position: relative;
-            height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Floating Whale/Turtle inspired CSS art */
-        .floating-element {
-            width: 350px;
-            height: 350px;
-            background-color: var(--text-main);
-            border-radius: 50% 40% 60% 40%;
-            position: absolute;
-            animation: float 6s ease-in-out infinite;
-            box-shadow: 20px 20px 0px rgba(28, 46, 74, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border: 4px solid var(--text-main);
-        }
-
-        .floating-element::after {
-            content: "AD";
-            font-family: var(--font-heading);
-            font-size: 8rem;
-            color: var(--bg-color);
-            opacity: 0.8;
-            transform: rotate(-10deg);
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(3deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        .cta-main {
-            background-color: var(--accent-blue);
-            color: var(--white);
-            padding: 15px 30px;
-            font-size: 1rem;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            display: inline-block;
-            text-transform: uppercase;
-            font-family: var(--font-mono);
-            transition: all 0.3s;
-        }
-        
-        .cta-main:hover {
-            background-color: var(--text-main);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(28, 46, 74, 0.2);
-        }
-
-        /* --- 3. SOCIAL PROOF --- */
-        .social-proof {
-            border-top: 2px solid var(--text-main);
-            border-bottom: 2px solid var(--text-main);
-            padding: 20px 0;
-            text-align: center;
-            background-color: var(--text-main);
-            color: var(--bg-color);
-            transform: rotate(-1deg);
-            margin-bottom: 60px;
-        }
-
-        .proof-logos {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-            opacity: 0.9;
-        }
-
-        /* --- 4. ABOUT SECTION --- */
-        .about {
-            padding: 80px 0;
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 50px;
-            align-items: start;
-        }
-
-        .about h2 {
-            font-size: 4rem;
-            line-height: 1;
-            color: var(--text-main);
-        }
-
-        .about-content p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            color: var(--text-muted);
-        }
-
-        .about-quote {
-            font-family: var(--font-mono);
-            font-style: italic;
-            color: var(--accent-blue);
-            font-size: 1rem;
-            margin-top: 30px;
-            padding: 20px;
-            border: 2px dashed var(--accent-blue);
-        }
-
-        /* --- 5. KEY FEATURES (METRICS) --- */
-        .features {
-            padding: 80px 0;
-            border-top: 2px dashed var(--text-main);
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 4rem;
-            margin-bottom: 50px;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .feature-box {
-            border: 2px solid var(--text-main);
-            padding: 40px 30px;
-            background-color: var(--white);
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background-color: var(--accent-blue);
-            transform: scaleX(0);
-            transition: transform 0.4s;
-            transform-origin: left;
-        }
-
-        .feature-box:hover {
-            transform: translateY(-10px);
-            box-shadow: 10px 10px 0px var(--text-main);
-        }
-
-        .feature-box:hover::before {
-            transform: scaleX(1);
-        }
-
-        .metric-number {
-            font-family: var(--font-heading);
-            font-size: 4rem;
-            color: var(--accent-blue);
-            line-height: 1;
-            margin-bottom: 10px;
-        }
-
-        .feature-box h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-
-        .feature-box p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        /* --- 6. LEAD MAGNET / CONTACT --- */
-        .lead-magnet {
-            background-color: var(--text-main);
-            color: var(--bg-color);
-            padding: 80px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            margin: 60px 0;
-            position: relative;
-        }
-
-        /* Adding halftone decoration */
-        .lead-magnet::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0; width: 150px; height: 100%;
-            background-image: radial-gradient(var(--bg-color) 2px, transparent 2px);
-            background-size: 15px 15px;
-            opacity: 0.2;
-        }
-
-        .lead-magnet h2 {
-            font-size: 5rem;
-            line-height: 0.9;
-            margin-bottom: 20px;
-        }
-
-        .lead-magnet p {
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .contact-info a {
-            font-family: var(--font-mono);
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            transition: color 0.3s;
-        }
-
-        .contact-info a:hover {
-            color: var(--accent-blue);
-        }
-
-        /* --- 7. CONTENT SECTION (EXPERIENCE) --- */
-        .content-section {
-            padding: 80px 0;
-        }
-
-        .content-section h2 {
-            font-size: 4rem;
-            margin-bottom: 40px;
-            border-bottom: 3px solid var(--text-main);
-            padding-bottom: 10px;
-            display: inline-block;
-        }
-
-        .experience-list {
-            display: grid;
-            gap: 40px;
-        }
-
-        .exp-item {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            gap: 30px;
-            border-left: 3px solid var(--border-color);
-            padding-left: 20px;
-            position: relative;
-            transition: border-color 0.3s;
-        }
-
-        .exp-item:hover {
-            border-left-color: var(--accent-blue);
-        }
-
-        .exp-item::before {
-            content: '';
-            position: absolute;
-            left: -9px;
-            top: 5px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background-color: var(--bg-color);
-            border: 3px solid var(--text-main);
-            transition: background-color 0.3s;
-        }
-        
-        .exp-item:hover::before {
-            background-color: var(--accent-blue);
-        }
-
-        .exp-date {
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: bold;
-        }
-
-        .exp-title h3 {
-            font-size: 2rem;
-            color: var(--text-main);
-            margin-bottom: 5px;
-        }
-
-        .exp-title h4 {
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            color: var(--accent-blue);
-            margin-bottom: 15px;
-        }
-
-        .exp-desc ul {
-            list-style-type: none;
-        }
-        
-        .exp-desc ul li {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-            font-size: 0.95rem;
-        }
-
-        .exp-desc ul li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--accent-blue);
-            font-weight: bold;
-        }
-
-        /* --- 8. FOOTER --- */
-        footer {
-            border-top: 2px solid var(--text-main);
-            padding: 40px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            background-color: var(--text-main);
-            color: var(--bg-color);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-blue);
-        }
-
-        /* --- RESPONSIVE DESIGN --- */
-        @media (max-width: 900px) {
-            .hero, .about, .lead-magnet {
-                grid-template-columns: 1fr;
-            }
-            .hero-text h1 {
-                font-size: 5rem;
-            }
-            .hero-image-container {
-                height: 300px;
-            }
-            .floating-element {
-                width: 250px;
-                height: 250px;
-            }
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
-            .exp-item {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-            .top-bar {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .lead-magnet {
-                padding: 40px 20px;
-            }
-            .proof-logos {
-                flex-direction: column;
-                gap: 10px;
-            }
+        #copy-toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
     </style>
 </head>
-<body>
+<body class="relative selection:bg-[#DCE6F2] selection:text-[#243B5A]">
 
-    <div class="container">
-        <!-- 1. TOP ROW -->
-        <header class="top-bar">
-            <div class="logo">
-                ADITI CHANDRAKAR <span>AC</span>
-            </div>
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#impact">Impact</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <a href="#contact" class="cta-top">Let's Connect</a>
-        </header>
-
-        <!-- 2. HERO SECTION -->
-        <section class="hero">
-            <div class="hero-text">
-                <h1>GO WHERE<br>YOU FEEL<br>THE MOST <span class="highlight">ALIVE.</span></h1>
-                <p class="hero-subtitle">
-                    Data-driven Risk Analytics professional with 4+ years of experience in Credit and Fraud risk and Data Science. Skilled in end-to-end model development using Python, SQL, and PySpark.
-                </p>
-                <a href="#experience" class="cta-main">Explore My Work</a>
-            </div>
-            
-            <!-- Visual Element inspired by the Whale -->
-            <div class="hero-image-container">
-                <div class="floating-element halftone"></div>
-            </div>
-        </section>
+    <!-- Subtle Paper Grain & Floating Watercolor Blobs -->
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="watercolor-ambient" aria-hidden="true">
+        <div class="wash-blob wash-blob-1"></div>
+        <div class="wash-blob wash-blob-2"></div>
+        <div class="wash-blob wash-blob-3"></div>
     </div>
 
-    <!-- 3. SOCIAL PROOF -->
-    <section class="social-proof reveal">
-        <div class="container">
-            <div class="proof-logos">
-                <span>American Express</span>
-                <span>Deloitte</span>
-                <span>Delhi School of Economics</span>
+    <!-- Copy Toast Message Box -->
+    <div id="copy-toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+    <!-- 1. GALLERY-GRADE EDITORIAL HEADER -->
+    <header class="sticky top-0 z-40 bg-[#F8F6F1]/85 backdrop-blur-md border-b border-[#D6DFEA]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 group">
+                <!-- Mini Watercolor Starfish Emblem -->
+                <span class="w-8 h-8 rounded-full bg-[#DCE6F2]/70 border border-[#8FAAC8]/50 flex items-center justify-center text-[#3C587A] transition-transform group-hover:rotate-12">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.6 8.8L22 9.3L16.3 14L18.1 21.2L12 17.3L5.9 21.2L7.7 14L2 9.3L9.4 8.8L12 2Z"/>
+                    </svg>
+                </span>
+                <div>
+                    <span class="font-serif-editorial text-xl sm:text-2xl font-semibold tracking-wide text-[#243B5A] block leading-none">
+                        ADITI CHANDRAKAR
+                    </span>
+                    <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#6E8299]">
+                        Risk Analytics &amp; Data Science
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs font-mono-tech uppercase tracking-wider text-[#485B70]">
+                <a href="#about" class="hover:text-[#243B5A] transition-colors">About</a>
+                <a href="#impact" class="hover:text-[#243B5A] transition-colors">Impact</a>
+                <a href="#experience" class="hover:text-[#243B5A] transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-[#243B5A] transition-colors">Projects</a>
+                <a href="#credentials" class="hover:text-[#243B5A] transition-colors">Skills &amp; Edu</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-[#3C587A] text-white hover:bg-[#243B5A] transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Quick Contact -->
+            <div class="flex md:hidden items-center gap-2">
+                <a href="#experience" class="px-3 py-1.5 rounded-full border border-[#D6DFEA] text-xs font-mono-tech text-[#3C587A]">Work</a>
+                <a href="#contact" class="px-3 py-1.5 rounded-full bg-[#3C587A] text-xs font-mono-tech text-white">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (INSPIRATION IMAGE 1: HAND-LETTERED MOTTO + INDIGO WATERCOLOR WHALE) -->
+    <section id="top" class="relative z-10 pt-10 pb-20 sm:pt-16 sm:pb-28 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Left Editorial Intro Column -->
+            <div class="lg:col-span-6 space-y-6 reveal active">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#D6DFEA] text-xs font-mono-tech text-[#3C587A]">
+                    <span class="w-2 h-2 rounded-full bg-[#5B7FA6]"></span>
+                    <span>4+ Years Experience · Credit &amp; Fraud Risk</span>
+                </div>
+
+                <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-[#1F2D3D] leading-[1.12] tracking-tight">
+                    Navigating Vast Oceans of Data with <span class="italic font-normal text-[#3C587A]">Precision &amp; Clarity.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-[#485B70] max-w-xl leading-relaxed">
+                    <strong class="font-semibold text-[#243B5A]">Assistant Manager – Data Science</strong> specializing in Credit &amp; Fraud Risk modeling across <span class="text-[#243B5A] font-medium">100M+ transactions</span>, behavioral feature engineering, and GenAI pipelines.
+                </p>
+
+                <!-- Quick Contact Pill Strip -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-mono-tech text-[#485B70]">
+                    <button type="button" onclick="copyText('aditichandrakar27@gmail.com', 'Email copied to clipboard')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 border border-[#D6DFEA] hover:border-[#5B7FA6] text-[#243B5A] transition-colors cursor-pointer" title="Click to copy email">
+                        <span>✉</span> aditichandrakar27@gmail.com
+                    </button>
+                    <button type="button" onclick="copyText('+91 8909273999', 'Phone number copied to clipboard')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 border border-[#D6DFEA] hover:border-[#5B7FA6] text-[#243B5A] transition-colors cursor-pointer" title="Click to copy phone">
+                        <span>✆</span> +91 8909273999
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#experience" class="px-6 py-3.5 rounded-full bg-[#243B5A] text-[#F8F6F1] font-mono-tech text-xs uppercase tracking-widest hover:bg-[#3C587A] transition-all shadow-md shadow-[#243B5A]/15">
+                        Explore Experience &rarr;
+                    </a>
+                    <a href="#projects" class="px-6 py-3.5 rounded-full bg-white/90 text-[#243B5A] border border-[#D6DFEA] font-mono-tech text-xs uppercase tracking-widest hover:border-[#5B7FA6] transition-all">
+                        View Case Studies
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Illustration Column (Direct Tribute to Image 1: Hand-Lettered Quote + Spotted Indigo Watercolor Whale) -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center reveal active" style="transition-delay: 0.15s;">
+                <div class="relative w-full max-w-[500px] mx-auto px-4 py-6 sm:p-8 rounded-[28px] bg-white/60 border border-[#D6DFEA]/80 shadow-sm">
+                    
+                    <!-- Hand-Lettered Stacked Quote (Matching Inspiration Image 1) -->
+                    <div class="text-center mb-1 select-none">
+                        <p class="font-handwritten hand-lettered-title text-3xl sm:text-4xl leading-[1.08] tracking-wider uppercase">
+                            GO WHERE<br>
+                            YOU FEEL<br>
+                            THE MOST<br>
+                            ALIVE!
+                        </p>
+                    </div>
+
+                    <!-- Custom Hand-Painted Watercolor Style Indigo Whale SVG -->
+                    <div class="whale-swim w-full">
+                        <svg viewBox="0 0 520 310" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Indigo watercolor whale swimming amidst sparkles and ocean currents">
+                            <defs>
+                                <!-- Watercolor Paper Edge & Pigment Bleed Filter -->
+                                <filter id="watercolorWash" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="12" result="noise" />
+                                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+                                    <feGaussianBlur in="displaced" stdDeviation="0.45" result="softened" />
+                                    <feBlend mode="multiply" in="softened" in2="SourceGraphic" />
+                                </filter>
+
+                                <!-- Indigo Dorsal Gradient -->
+                                <linearGradient id="whaleIndigoGrad" x1="15%" y1="65%" x2="88%" y2="18%">
+                                    <stop offset="0%" stop-color="#284366" />
+                                    <stop offset="45%" stop-color="#3C587A" />
+                                    <stop offset="80%" stop-color="#5679A1" />
+                                    <stop offset="100%" stop-color="#223A59" />
+                                </linearGradient>
+
+                                <!-- Soft White-Blue Ventral Pleated Belly Gradient -->
+                                <linearGradient id="whaleBellyWash" x1="20%" y1="20%" x2="65%" y2="85%">
+                                    <stop offset="0%" stop-color="#EDF3FA" />
+                                    <stop offset="55%" stop-color="#C8D8EA" />
+                                    <stop offset="100%" stop-color="#8FAAC8" />
+                                </linearGradient>
+
+                                <!-- Current Swirl Gradient -->
+                                <linearGradient id="swirlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#8FAAC8" stop-opacity="0.15" />
+                                    <stop offset="50%" stop-color="#6B8EB5" stop-opacity="0.48" />
+                                    <stop offset="100%" stop-color="#8FAAC8" stop-opacity="0.12" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Delicate Flowing Watercolor Current Swirls -->
+                            <g fill="none" stroke="url(#swirlGrad)" stroke-linecap="round" filter="url(#watercolorWash)">
+                                <path d="M55,105 C125,85 180,128 265,112 C345,96 410,60 468,78" stroke-width="5" />
+                                <path d="M40,125 C115,108 175,146 260,128 C335,112 395,84 445,98" stroke-width="2.5" opacity="0.7" />
+                                <path d="M78,242 C155,274 265,272 355,235 C418,208 455,165 482,132" stroke-width="5.5" />
+                                <path d="M105,256 C185,286 285,280 375,242" stroke-width="2.5" opacity="0.65" />
+                            </g>
+
+                            <!-- Whale Group (Swimming Diagonally Upward Right like Image 1) -->
+                            <g filter="url(#watercolorWash)">
+                                <!-- Far Pectoral Fin -->
+                                <path d="M168,218 C154,238 144,255 152,262 C164,266 184,244 196,225 Z" fill="#2A4568" opacity="0.9" />
+
+                                <!-- Main Indigo Whale Body & Tail Fluke -->
+                                <path d="M72,148
+                                         C95,126 142,126 196,144
+                                         C255,163 312,162 356,132
+                                         C388,110 406,82 406,56
+                                         C402,42 394,30 400,26
+                                         C408,24 418,40 426,52
+                                         C438,54 456,44 468,42
+                                         C474,44 464,58 448,70
+                                         C432,82 424,96 416,118
+                                         C398,166 364,212 302,232
+                                         C232,254 146,246 92,202
+                                         C72,186 64,164 72,148 Z"
+                                      fill="url(#whaleIndigoGrad)" />
+
+                                <!-- Dorsal Fin Ridge -->
+                                <path d="M336,144 C344,132 354,126 358,131 C356,138 350,144 344,148 Z" fill="#284366" />
+
+                                <!-- Soft Watercolor Pigment Clouds on Body -->
+                                <ellipse cx="265" cy="186" rx="52" ry="26" fill="#6D91B8" opacity="0.28" transform="rotate(-14 265 186)" />
+                                <ellipse cx="348" cy="158" rx="34" ry="18" fill="#1F3654" opacity="0.32" transform="rotate(-26 348 158)" />
+
+                                <!-- White/Pale-Blue Ribbed Ventral Throat & Belly -->
+                                <path d="M71,152
+                                         C66,174 78,202 108,220
+                                         C145,242 198,244 236,226
+                                         C214,205 182,184 138,168
+                                         C106,156 84,151 71,152 Z"
+                                      fill="url(#whaleBellyWash)" />
+
+                                <!-- Ventral Throat Grooves / Pleats -->
+                                <g stroke="#5B7FA6" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.62">
+                                    <path d="M74,162 C106,168 148,184 188,210" />
+                                    <path d="M73,172 C104,179 144,196 180,221" />
+                                    <path d="M76,182 C105,191 140,208 170,230" />
+                                    <path d="M83,193 C108,203 136,218 158,235" />
+                                    <path d="M94,204 C114,214 132,225 148,237" />
+                                </g>
+
+                                <!-- Whale Mouth Line & Gentle Eye -->
+                                <path d="M71,151 C96,151 128,162 156,176" stroke="#1E334F" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                                <circle cx="152" cy="168" r="2.6" fill="#182940" />
+                                <circle cx="151.2" cy="167.2" r="0.8" fill="#FFFFFF" />
+
+                                <!-- Foreground Pectoral Fin -->
+                                <path d="M196,196 C214,214 238,236 258,242 C264,243 264,234 252,222 C236,206 218,194 202,190 Z" fill="#2A466B" />
+                                <path d="M204,195 C222,208 240,222 254,235" stroke="#7EA0C4" stroke-width="1.2" fill="none" opacity="0.6" />
+
+                                <!-- Bioluminescent Starlight Dots on Whale Skin -->
+                                <g fill="#EEF4FB" opacity="0.85">
+                                    <circle cx="242" cy="175" r="1.5" />
+                                    <circle cx="275" cy="182" r="1.8" />
+                                    <circle cx="294" cy="172" r="1.2" />
+                                    <circle cx="318" cy="164" r="1.6" />
+                                    <circle cx="332" cy="184" r="1.4" />
+                                    <circle cx="362" cy="144" r="1.5" />
+                                    <circle cx="385" cy="118" r="1.3" />
+                                    <circle cx="215" cy="165" r="1.2" />
+                                </g>
+                            </g>
+
+                            <!-- Four-Point Starlight Sparkles & Watercolor Bubbles (Matching Image 1) -->
+                            <g stroke="#5B7FA6" stroke-width="1.4" fill="none">
+                                <!-- 4-Point Sparkles -->
+                                <path class="twinkle-slow" d="M235,88 Q235,98 245,98 Q235,98 235,108 Q235,98 225,98 Q235,98 235,88 Z" fill="#DCE6F2" />
+                                <path class="twinkle-delayed" d="M352,62 Q352,70 360,70 Q352,70 352,78 Q352,70 344,70 Q352,70 352,62 Z" fill="#DCE6F2" />
+                                <path class="twinkle-slow" d="M84,225 Q84,233 92,233 Q84,233 84,241 Q84,233 76,233 Q84,233 84,225 Z" fill="#DCE6F2" />
+                                <path class="twinkle-delayed" d="M432,165 Q432,173 440,173 Q432,173 432,181 Q432,173 424,173 Q432,173 432,165 Z" fill="#DCE6F2" />
+                                <path class="twinkle-slow" d="M128,84 Q128,90 134,90 Q128,90 128,96 Q128,90 122,90 Q128,90 128,84 Z" />
+
+                                <!-- Delicate Watercolor Bubbles -->
+                                <circle cx="102" cy="94" r="5" fill="#DCE6F2" fill-opacity="0.45" />
+                                <circle cx="116" cy="106" r="3" />
+                                <circle cx="90" cy="112" r="2.5" />
+                                <circle cx="372" cy="84" r="4.5" fill="#DCE6F2" fill-opacity="0.45" />
+                                <circle cx="386" cy="96" r="2.5" />
+                                <circle cx="448" cy="138" r="5" fill="#DCE6F2" fill-opacity="0.45" />
+                                <circle cx="462" cy="124" r="3" />
+                                <circle cx="136" cy="244" r="4.5" fill="#DCE6F2" fill-opacity="0.45" />
+                                <circle cx="248" cy="268" r="3.5" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <div class="container">
-        <!-- 4. ABOUT SECTION -->
-        <section class="about reveal" id="about">
-            <div>
-                <h2>BRO, IT'S NOT<br>THAT DEEP.<br>LET DATA DECIDE.</h2>
+    <!-- 3. ABOUT / SUMMARY SECTION (INSPIRATION IMAGE 2: WATERCOLOR SEASHELLS + CIRCLING WHALE SHARKS) -->
+    <section id="about" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA] bg-white/65">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Top-Left Watercolor Seashell Trio Motif (Scallop, Conch, Starfish from Image 2) -->
+            <div class="flex items-center gap-4 mb-8 reveal">
+                <svg class="w-36 h-14 overflow-visible" viewBox="0 0 160 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="shellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#8FAAC8" />
+                            <stop offset="55%" stop-color="#4B6D94" />
+                            <stop offset="100%" stop-color="#274060" />
+                        </linearGradient>
+                    </defs>
+                    <!-- 1. Scallop Shell -->
+                    <g transform="translate(6, 8)">
+                        <path d="M22,42 L14,46 L30,46 Z" fill="#5B7FA6" />
+                        <path d="M4,26 C4,10 14,4 22,4 C30,4 40,10 40,26 C40,35 32,42 22,42 C12,42 4,35 4,26 Z" fill="url(#shellGrad)" opacity="0.85" />
+                        <g stroke="#F8F6F1" stroke-width="1.1" opacity="0.8">
+                            <line x1="22" y1="41" x2="10" y2="13" />
+                            <line x1="22" y1="41" x2="16" y2="7" />
+                            <line x1="22" y1="41" x2="22" y2="5" />
+                            <line x1="22" y1="41" x2="28" y2="7" />
+                            <line x1="22" y1="41" x2="34" y2="13" />
+                        </g>
+                    </g>
+                    <!-- 2. Spiral Conch Shell -->
+                    <g transform="translate(56, 6)">
+                        <path d="M12,6 C20,8 28,18 28,28 C28,36 22,42 18,48 C15,43 10,36 8,28 C6,18 8,10 12,6 Z" fill="url(#shellGrad)" opacity="0.88" />
+                        <path d="M9,16 Q18,14 25,20 M8,24 Q18,22 27,28 M11,32 Q18,31 24,36" stroke="#F8F6F1" stroke-width="1.1" fill="none" opacity="0.8" />
+                    </g>
+                    <!-- 3. Five-Point Watercolor Starfish -->
+                    <g transform="translate(96, 4)">
+                        <path d="M26,4 L31,19 L47,20 L34,29 L39,45 L26,35 L13,45 L18,29 L5,20 L21,19 Z" fill="url(#shellGrad)" />
+                        <g fill="#F8F6F1" opacity="0.85">
+                            <circle cx="26" cy="24" r="1.2" />
+                            <circle cx="26" cy="16" r="1" />
+                            <circle cx="26" cy="10" r="0.9" />
+                            <circle cx="33" cy="22" r="1" />
+                            <circle cx="19" cy="22" r="1" />
+                            <circle cx="31" cy="31" r="1" />
+                            <circle cx="21" cy="31" r="1" />
+                        </g>
+                    </g>
+                </svg>
+                <div class="h-px flex-1 bg-[#D6DFEA]"></div>
+                <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#6E8299]">01 / Executive Summary</span>
             </div>
-            <div class="about-content">
-                <p>
-                    Demonstrated leadership in mentoring junior analysts and collaborating with cross-functional stakeholders to align model outputs with business objectives. I drive strategic decision-making across the organization by turning complex datasets into actionable risk strategies.
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Summary Narrative Column -->
+                <div class="lg:col-span-7 space-y-5 reveal">
+                    <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1F2D3D] leading-tight">
+                        Data-Driven Risk Analytics &amp; Strategic Decision Science
+                    </h2>
+
+                    <p class="text-base text-[#36495E] leading-relaxed">
+                        Data-driven Risk Analytics professional with <strong>4+ years of experience</strong> in Credit and Fraud risk and Data Science. Skilled in end-to-end model development using <strong>Python, SQL, PySpark and ML algorithms</strong>.
+                    </p>
+
+                    <p class="text-base text-[#36495E] leading-relaxed">
+                        Developed risk models on datasets exceeding <strong>100 million transactions</strong>, improving model performance (AUC/KS), fraud detection recall, and precision. Demonstrated leadership in mentoring junior analysts and collaborating with cross-functional stakeholders to align model outputs with business objectives and driving strategic decision-making across the organization.
+                    </p>
+
+                    <!-- Editorial Serif Quote Block (Inspired by Image 2) -->
+                    <blockquote class="mt-6 pt-5 border-t border-[#D6DFEA] font-serif-editorial italic text-lg sm:text-xl text-[#3C587A]">
+                        “Turning high-velocity transactional complexity into clear, actionable risk intelligence.”
+                    </blockquote>
+                </div>
+
+                <!-- Right Motif: Circling Yin-Yang Pair of Spotted Blue Whale Sharks (from Inspiration Image 2) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center reveal" style="transition-delay: 0.15s;">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] flex items-center justify-center shadow-inner">
+                        <svg viewBox="0 0 360 360" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two spotted blue whale sharks swimming in harmony">
+                            <defs>
+                                <linearGradient id="whaleSharkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3C587A" />
+                                    <stop offset="55%" stop-color="#5B7FA6" />
+                                    <stop offset="100%" stop-color="#2A4363" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Delicate Circular Current Ring -->
+                            <circle cx="180" cy="180" r="138" fill="none" stroke="#DCE6F2" stroke-width="1.5" stroke-dasharray="6 8" />
+
+                            <g class="sharks-orbit">
+                                <!-- Left Whale Shark (Swimming Upward) -->
+                                <g>
+                                    <!-- Pectoral Fins -->
+                                    <path d="M122,148 C100,156 84,170 82,178 C96,176 112,168 124,162 Z" fill="#365273" />
+                                    <path d="M152,150 C168,158 180,170 182,177 C170,175 158,168 150,162 Z" fill="#365273" />
+                                    <!-- Pelvic Fins -->
+                                    <path d="M126,204 C115,210 108,218 108,223 C116,221 124,216 129,212 Z" fill="#46688F" />
+                                    <!-- Body & Curved Tail -->
+                                    <path d="M136,92
+                                             C148,92 156,104 156,126
+                                             C156,158 150,192 156,222
+                                             C162,248 176,264 196,274
+                                             C182,276 168,268 158,256
+                                             C152,264 148,272 144,276
+                                             C144,264 146,252 144,238
+                                             C134,210 120,174 120,132
+                                             C120,106 126,92 136,92 Z"
+                                          fill="url(#whaleSharkGrad)" />
+                                    <!-- Gill Slits -->
+                                    <path d="M123,128 L130,130 M123,134 L130,136 M123,140 L130,142" stroke="#22364F" stroke-width="1.3" stroke-linecap="round" />
+                                    <!-- Characteristic White Whale-Shark Spots -->
+                                    <g fill="#F8F6F1" opacity="0.88">
+                                        <circle cx="136" cy="112" r="1.6" /><circle cx="144" cy="116" r="1.4" />
+                                        <circle cx="132" cy="124" r="1.8" /><circle cx="142" cy="128" r="1.7" /><circle cx="149" cy="124" r="1.3" />
+                                        <circle cx="134" cy="138" r="2" /><circle cx="143" cy="142" r="1.8" /><circle cx="137" cy="152" r="1.9" />
+                                        <circle cx="145" cy="156" r="1.6" /><circle cx="133" cy="166" r="1.8" /><circle cx="142" cy="170" r="1.7" />
+                                        <circle cx="136" cy="182" r="1.6" /><circle cx="144" cy="188" r="1.5" /><circle cx="140" cy="202" r="1.5" />
+                                        <circle cx="146" cy="215" r="1.3" /><circle cx="152" cy="230" r="1.2" />
+                                    </g>
+                                </g>
+
+                                <!-- Right Whale Shark (Mirrored Yin-Yang Swimming Downward) -->
+                                <g transform="rotate(180 180 180)">
+                                    <path d="M122,148 C100,156 84,170 82,178 C96,176 112,168 124,162 Z" fill="#365273" />
+                                    <path d="M152,150 C168,158 180,170 182,177 C170,175 158,168 150,162 Z" fill="#365273" />
+                                    <path d="M126,204 C115,210 108,218 108,223 C116,221 124,216 129,212 Z" fill="#46688F" />
+                                    <path d="M136,92
+                                             C148,92 156,104 156,126
+                                             C156,158 150,192 156,222
+                                             C162,248 176,264 196,274
+                                             C182,276 168,268 158,256
+                                             C152,264 148,272 144,276
+                                             C144,264 146,252 144,238
+                                             C134,210 120,174 120,132
+                                             C120,106 126,92 136,92 Z"
+                                          fill="url(#whaleSharkGrad)" />
+                                    <path d="M123,128 L130,130 M123,134 L130,136 M123,140 L130,142" stroke="#22364F" stroke-width="1.3" stroke-linecap="round" />
+                                    <g fill="#F8F6F1" opacity="0.88">
+                                        <circle cx="136" cy="112" r="1.6" /><circle cx="144" cy="116" r="1.4" />
+                                        <circle cx="132" cy="124" r="1.8" /><circle cx="142" cy="128" r="1.7" /><circle cx="149" cy="124" r="1.3" />
+                                        <circle cx="134" cy="138" r="2" /><circle cx="143" cy="142" r="1.8" /><circle cx="137" cy="152" r="1.9" />
+                                        <circle cx="145" cy="156" r="1.6" /><circle cx="133" cy="166" r="1.8" /><circle cx="142" cy="170" r="1.7" />
+                                        <circle cx="136" cy="182" r="1.6" /><circle cx="144" cy="188" r="1.5" /><circle cx="140" cy="202" r="1.5" />
+                                        <circle cx="146" cy="215" r="1.3" /><circle cx="152" cy="230" r="1.2" />
+                                    </g>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="mt-3 font-mono-tech text-[11px] uppercase tracking-widest text-[#6E8299]">
+                        Credit Risk &amp; Fraud Risk Balance
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KEY IMPACT METRICS -->
+    <section id="impact" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5B7FA6] block mb-2">
+                        02 / Quantified Business Impact
+                    </span>
+                    <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1F2D3D]">
+                        Scale, Precision &amp; Loss Prevention
+                    </h2>
+                </div>
+                <p class="text-sm text-[#6E8299] max-w-md">
+                    Measurable lift across enterprise Credit Bust-Out, behavioral post-payment cycling, and bank enrollment fraud frameworks.
                 </p>
-                <p>
-                    My expertise spans Credit Risk, Fraud Risk, and GenAI applications, utilizing tools like XGBoost, AWS, and GCP to build robust predictive models.
-                </p>
-                <div class="about-quote">
-                    "Developed risk models on datasets exceeding 100 million transactions, improving model performance (AUC/KS), fraud detection recall, and precision."
-                </div>
             </div>
-        </section>
 
-        <!-- 5. KEY FEATURES (METRICS) -->
-        <section class="features" id="impact">
-            <h2 class="reveal">The Impact</h2>
-            <div class="feature-grid">
-                <div class="feature-box reveal">
-                    <div class="metric-number" data-target="112">0</div>
-                    <span style="font-family: var(--font-heading); font-size: 2rem; color: var(--text-main);">M+</span>
-                    <h3>Transactions Analyzed</h3>
-                    <p>Led end-to-end redevelopment of a Credit Bust-Out fraud model.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Metric 1 -->
+                <div class="watercolor-card p-6 reveal">
+                    <div class="font-serif-editorial text-4xl font-bold text-[#243B5A] mb-1">
+                        <span class="metric-counter" data-target="112">112</span>M+
+                    </div>
+                    <div class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] font-bold mb-2">
+                        Transactions
+                    </div>
+                    <p class="text-xs text-[#485B70] leading-relaxed">
+                        End-to-end Credit Bust-Out fraud model redevelopment scale.
+                    </p>
                 </div>
-                <div class="feature-box reveal" style="transition-delay: 0.1s;">
-                    <div class="metric-number" data-target="3">0</div>
-                    <span style="font-family: var(--font-heading); font-size: 2rem; color: var(--text-main);">M+</span>
-                    <h3>Fraud-Loss Savings</h3>
-                    <p>Developed XGBoost model driving 4% incremental risk coverage.</p>
-                </div>
-                <div class="feature-box reveal" style="transition-delay: 0.2s;">
-                    <div class="metric-number" data-target="15">0</div>
-                    <span style="font-family: var(--font-heading); font-size: 2rem; color: var(--text-main);">+</span>
-                    <h3>Behavioral Features</h3>
-                    <p>Engineered ABA/DDA intelligence variables for unauthorized payment risk.</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- 6. LEAD MAGNET / CTA -->
-        <section class="lead-magnet reveal" id="contact">
-            <div>
-                <h2>Ready to optimize your risk strategy?</h2>
-                <p>Drop a line. Let's talk data, models, and fraud prevention.</p>
-            </div>
-            <div class="contact-info">
-                <a href="mailto:aditichandrakar27@gmail.com">✉️ aditichandrakar27@gmail.com</a>
-                <a href="tel:+918909273999">📞 +91 8909273999</a>
-                <a href="#" class="cta-main" style="background-color: var(--bg-color); color: var(--text-main); text-align: center; margin-top: 10px;">Download Resume</a>
-            </div>
-        </section>
+                <!-- Metric 2 -->
+                <div class="watercolor-card p-6 reveal" style="transition-delay: 0.06s;">
+                    <div class="font-serif-editorial text-4xl font-bold text-[#243B5A] mb-1">
+                        $<span class="metric-counter" data-target="3">3</span>M+
+                    </div>
+                    <div class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] font-bold mb-2">
+                        Annual Savings
+                    </div>
+                    <p class="text-xs text-[#485B70] leading-relaxed">
+                        Annualized fraud-loss savings from Gen1 Add-a-Bank XGBoost model.
+                    </p>
+                </div>
 
-        <!-- 7. CONTENT SECTION (Experience) -->
-        <section class="content-section" id="experience">
-            <h2 class="reveal">Experience</h2>
-            <div class="experience-list">
+                <!-- Metric 3 -->
+                <div class="watercolor-card p-6 reveal" style="transition-delay: 0.12s;">
+                    <div class="font-serif-editorial text-4xl font-bold text-[#243B5A] mb-1">
+                        $<span class="metric-counter" data-target="2">2</span>M+
+                    </div>
+                    <div class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] font-bold mb-2">
+                        Incremental PTI
+                    </div>
+                    <p class="text-xs text-[#485B70] leading-relaxed">
+                        Benefit from rapid spend post-payment behavioral features.
+                    </p>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="watercolor-card p-6 reveal" style="transition-delay: 0.18s;">
+                    <div class="font-serif-editorial text-4xl font-bold text-[#243B5A] mb-1">
+                        <span class="metric-counter" data-target="15">15</span>+
+                    </div>
+                    <div class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] font-bold mb-2">
+                        ABA/DDA Signals
+                    </div>
+                    <p class="text-xs text-[#485B70] leading-relaxed">
+                        Engineered bank-enrollment intelligence variables for payment risk.
+                    </p>
+                </div>
+
+                <!-- Metric 5 -->
+                <div class="watercolor-card p-6 reveal sm:col-span-2 lg:col-span-1" style="transition-delay: 0.24s;">
+                    <div class="font-serif-editorial text-4xl font-bold text-[#243B5A] mb-1">
+                        <span class="metric-counter" data-target="4">4</span>%
+                    </div>
+                    <div class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] font-bold mb-2">
+                        Coverage Lift
+                    </div>
+                    <p class="text-xs text-[#485B70] leading-relaxed">
+                        Incremental risk coverage across 13M+ enrollment records.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WORK EXPERIENCE (COMPLETE RESUME DETAILS) -->
+    <section id="experience" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA] bg-white/70">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-12 reveal">
+                <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5B7FA6] block mb-2">
+                    03 / Professional Experience
+                </span>
+                <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1F2D3D]">
+                    Career Trajectory &amp; Risk Modeling Workstreams
+                </h2>
+            </div>
+
+            <div class="space-y-10">
+                <!-- ROLE 1: AMERICAN EXPRESS -->
+                <article class="watercolor-card p-6 sm:p-9 reveal">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#D6DFEA]">
+                        <div>
+                            <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1F2D3D]">
+                                Assistant Manager – Data Science, Credit and Fraud Risk
+                            </h3>
+                            <p class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] mt-1">
+                                American Express
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-center px-3.5 py-1.5 rounded-full bg-[#DCE6F2]/75 text-[#243B5A] font-mono-tech text-xs font-bold">
+                            Aug’22 – Oct’25
+                        </span>
+                    </div>
+
+                    <div class="space-y-7">
+                        <!-- Workstream 1 -->
+                        <div class="pl-4 border-l-2 border-[#5B7FA6]">
+                            <h4 class="font-serif-editorial text-xl font-semibold text-[#243B5A] mb-2">
+                                Credit Bust-Out Model Redevelopment
+                            </h4>
+                            <p class="text-sm text-[#36495E] mb-3">
+                                Led end-to-end redevelopment of a Credit Bust-Out fraud model on <strong>112M+ transactions</strong>, improving early identification of high-risk bust-out behavior through targeted population redesign and XGBoost modeling.
+                            </p>
+                            <ul class="space-y-2 text-sm text-[#485B70]">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Early Capture:</strong> Excluded 200K+ delinquent transactions to reduce late-stage credit-risk noise, improving CBO recall by <strong>0.3%</strong> and strengthening early-stage bust-out detection.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">High-Dollar Loss Prevention:</strong> Refocused the model on 9M+ high-limit accounts, improving relative recall/coverage by <strong>2.03%</strong> and strengthening capture of high-dollar loss exposure.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Increased Model Orthogonality:</strong> Removed 1.2M+ Credit–Fraud overlapping transactions, improving model orthogonality and enabling cleaner separation of bust-out behavior from conventional credit risk.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Workstream 2 -->
+                        <div class="pl-4 border-l-2 border-[#8FAAC8]">
+                            <h4 class="font-serif-editorial text-xl font-semibold text-[#243B5A] mb-2">
+                                Rapid Spend post Payment Feature Engineering (Behavioral Risk Analytics)
+                            </h4>
+                            <ul class="space-y-2 text-sm text-[#485B70]">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Emerging Fraud Pattern:</strong> Performed root-cause analysis and identified high-dollar post-payment spend cycling patterns missed by existing behavioral risk features through event-level EDA and case analysis.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Behavioral Risk Features:</strong> Engineered 5+ features using time-weighted spend-to-payment ratios, new vs existing customer behavior, OOP spend, and risky merchant behavior to detect rapid credit utilization after payment.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Model Build &amp; Validation:</strong> Validated feature combinations across 4+ XGBoost iterations, delivering <strong>2.3% relative coverage lift</strong> and <strong>$2M+ incremental PTI benefit</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Strategy Collaboration:</strong> Partnered with Fraud Strategy to transition validated features for downstream rule implementation and threshold evaluation.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Workstream 3 -->
+                        <div class="pl-4 border-l-2 border-[#3C587A]">
+                            <h4 class="font-serif-editorial text-xl font-semibold text-[#243B5A] mb-2">
+                                Gen1 XGBoost Model Development – Add a Bank (Fraud Analytics)
+                            </h4>
+                            <ul class="space-y-2 text-sm text-[#485B70]">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Identified Risk-Control Gap:</strong> Uncovered elevated bad rates at bank-account enrollment through EDA and introduced previously unused enrollment-level signals into the risk framework, enabling earlier detection.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Engineered Behavioral Risk Features:</strong> Created 15+ ABA/DDA intelligence variables across account novelty, payment velocity, ZIP-level risk, geographic mismatch, and bank-account rarity, integrating enrollment, payment, and transaction-level information to detect unauthorized payment risk.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                                    <span><strong class="text-[#1F2D3D]">Model Build &amp; Validation:</strong> Developed XGBoost model on <strong>13M+ data</strong>, drove <strong>4% incremental risk coverage</strong> and <strong>$3M+ annualized fraud-loss savings</strong>, enabling earlier and stronger payment-risk intervention.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ROLE 2: DELOITTE INDIA -->
+                <article class="watercolor-card p-6 sm:p-9 reveal">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-5 border-b border-[#D6DFEA]">
+                        <div>
+                            <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1F2D3D]">
+                                Consultant, Analytics &amp; Cognitive
+                            </h3>
+                            <p class="font-mono-tech text-xs uppercase tracking-wider text-[#3C587A] mt-1">
+                                Deloitte India
+                            </p>
+                        </div>
+                        <span class="inline-block self-start sm:self-center px-3.5 py-1.5 rounded-full bg-[#DCE6F2]/75 text-[#243B5A] font-mono-tech text-xs font-bold">
+                            Sep’21 – Jul’22
+                        </span>
+                    </div>
+
+                    <ul class="space-y-2.5 text-sm text-[#485B70]">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                            <span>Executed end-to-end data validation and cloud data migration from <strong>MariaDB to Amazon RedShift</strong> in AWS.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-[#5B7FA6] font-bold mt-0.5">✦</span>
+                            <span>Worked on customer datasets consisting of <strong>1M+ rows</strong> to build a personalized Recommender System using a collaborative filtering approach.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FEATURED PROJECTS -->
+    <section id="projects" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA]">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12 reveal">
+                <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5B7FA6] block mb-2">
+                    04 / Selected Case Studies
+                </span>
+                <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1F2D3D]">
+                    Credit Scorecards &amp; Document-Grounded GenAI
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project 1: LendingClub Credit Risk PD Scorecard -->
+                <div class="watercolor-card p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-[#DCE6F2] text-[#243B5A] font-mono-tech text-[11px] font-bold uppercase">
+                                Credit Risk Modeling
+                            </span>
+                            <span class="font-mono-tech text-xs text-[#6E8299]">LendingClub</span>
+                        </div>
+                        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1F2D3D] mb-4">
+                            Credit Risk PD Scorecard Development
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-[#485B70] mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#5B7FA6] font-bold mt-0.5">•</span>
+                                <span>Developing an end-to-end Probability of Default (PD) credit risk scorecard using <strong>Logistic Regression</strong>, covering data preprocessing, missing-value treatment, feature engineering, <strong>WOE/IV analysis</strong>, fine classing, coarse classing, dummy-variable creation, reference categories, and borrower risk segmentation.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#5B7FA6] font-bold mt-0.5">•</span>
+                                <span>Building and evaluating the PD model using <strong>ROC-AUC, Gini, KS</strong>, confusion matrix, probability thresholds, coefficient significance, and test validation, followed by conversion of model outputs into a calibrated <strong>300–850 scorecard</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#D6DFEA]">
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">Logistic Regression</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">WOE / IV</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">ROC-AUC &amp; KS</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">300–850 Scaling</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Financial Annual Report RAG Pipeline -->
+                <div class="watercolor-card p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 0.12s;">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-[#DCE6F2] text-[#243B5A] font-mono-tech text-[11px] font-bold uppercase">
+                                Generative AI &amp; NLP
+                            </span>
+                            <span class="font-mono-tech text-xs text-[#6E8299]">472-Page Annual Report</span>
+                        </div>
+                        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1F2D3D] mb-4">
+                            Financial Annual Report RAG Pipeline
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-[#485B70] mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#5B7FA6] font-bold mt-0.5">•</span>
+                                <span>Developed an end-to-end RAG pipeline over <strong>Titan’s 472-page annual report</strong>, extracting text and financial tables with page-level metadata for document-grounded question answering.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#5B7FA6] font-bold mt-0.5">•</span>
+                                <span>Implemented hybrid retrieval using <strong>MiniLM embeddings, FAISS vector search, BM25 and Reciprocal Rank Fusion</strong>, with query routing for threshold, comparison, ranking, and aggregation questions.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#5B7FA6] font-bold mt-0.5">•</span>
+                                <span>Built evidence-constrained <strong>FLAN-T5</strong> generation with numerical grounding checks, source citations, index caching, and explicit refusal logic for unsupported queries.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-[#D6DFEA]">
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">Python</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">FAISS &amp; BM25</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">MiniLM</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#F8F6F1] border border-[#D6DFEA] font-mono-tech text-[11px] text-[#3C587A]">FLAN-T5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TECHNICAL SKILLS, LEADERSHIP, ACADEMIC QUALIFICATIONS & CERTIFICATIONS -->
+    <section id="credentials" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA] bg-white/75">
+        <div class="max-w-6xl mx-auto space-y-16">
+            
+            <!-- Technical Skills Matrix -->
+            <div class="reveal">
+                <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#5B7FA6] block mb-2">
+                    05 / Technical Stack &amp; Domain Mastery
+                </span>
+                <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#1F2D3D] mb-8">
+                    Skills &amp; Analytical Toolkit
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Programming -->
+                    <div class="watercolor-card p-6">
+                        <h3 class="font-mono-tech text-xs uppercase tracking-widest text-[#243B5A] font-bold mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#3C587A]"></span> Programming
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">SQL</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">PySpark</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Python</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">SAS</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">R</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">GenAI</span>
+                        </div>
+                    </div>
+
+                    <!-- Services / Cloud -->
+                    <div class="watercolor-card p-6">
+                        <h3 class="font-mono-tech text-xs uppercase tracking-widest text-[#243B5A] font-bold mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#5B7FA6]"></span> Services &amp; Cloud
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">MySQL</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">AWS</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">GCP</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">BigQuery</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Github</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">OpenAI LLM</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Hive</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Hadoop</span>
+                        </div>
+                    </div>
+
+                    <!-- Data Science & Risk Modeling -->
+                    <div class="watercolor-card p-6 md:col-span-2">
+                        <h3 class="font-mono-tech text-xs uppercase tracking-widest text-[#243B5A] font-bold mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#243B5A]"></span> Data Science, Machine Learning &amp; Risk Analytics
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-[#DCE6F2]/55 border border-[#8FAAC8]/45 text-xs font-medium text-[#243B5A]">XGBoost</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#DCE6F2]/55 border border-[#8FAAC8]/45 text-xs font-medium text-[#243B5A]">Credit Risk</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#DCE6F2]/55 border border-[#8FAAC8]/45 text-xs font-medium text-[#243B5A]">Fraud Risk</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Linear Regression</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Logistic Regression</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Decision Tree</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">SVM</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">KNN</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">RNN</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Random Forest</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Bagging and Boosting</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">PCA</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">K-means</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">PSI</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">CSI</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Roll rate analysis</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Vintage analysis</span>
+                        </div>
+                    </div>
+
+                    <!-- Software / Tools -->
+                    <div class="watercolor-card p-6 md:col-span-2">
+                        <h3 class="font-mono-tech text-xs uppercase tracking-widest text-[#243B5A] font-bold mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#8FAAC8]"></span> Software &amp; Visualization Tools
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Tableau</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Power BI</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">MS Excel</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">MS PowerPoint</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">MS Word</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">JIRA</span>
+                            <span class="px-3 py-1.5 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-xs font-medium text-[#243B5A]">Confluence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Qualifications + Leadership & Certifications Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
-                <div class="exp-item reveal">
-                    <div class="exp-date">Aug'22 - Oct'25</div>
-                    <div class="exp-title">
-                        <h3>Assistant Manager - DS</h3>
-                        <h4>American Express | Credit and Fraud Risk</h4>
-                    </div>
-                    <div class="exp-desc">
-                        <ul>
-                            <li>Led end-to-end redevelopment of a Credit Bust-Out fraud model on 112M+ transactions.</li>
-                            <li>Engineered 5+ features to detect rapid credit utilization after payment, delivering $2M+ incremental benefit.</li>
-                            <li>Created 15+ ABA/DDA intelligence variables to detect unauthorized payment risk.</li>
-                        </ul>
+                <!-- Academic Qualifications (7 cols) -->
+                <div class="lg:col-span-7 watercolor-card p-7 sm:p-8 reveal">
+                    <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#5B7FA6] block mb-2">
+                        Academic Qualifications
+                    </span>
+                    <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1F2D3D] mb-6">
+                        Economics &amp; Quantitative Foundation
+                    </h3>
+
+                    <div class="divide-y divide-[#D6DFEA]">
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <div>
+                                <div class="font-semibold text-[#1F2D3D] text-base">MA Economics</div>
+                                <div class="text-sm text-[#485B70]">Delhi School of Economics, University of Delhi</div>
+                            </div>
+                            <span class="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#DCE6F2]/70 text-[#243B5A] self-start sm:self-center">2021</span>
+                        </div>
+
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <div>
+                                <div class="font-semibold text-[#1F2D3D] text-base">BA Economics (H)</div>
+                                <div class="text-sm text-[#485B70]">Hansraj College, University of Delhi</div>
+                            </div>
+                            <span class="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#DCE6F2]/70 text-[#243B5A] self-start sm:self-center">2019</span>
+                        </div>
+
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <div>
+                                <div class="font-semibold text-[#1F2D3D] text-base">Higher Secondary</div>
+                                <div class="text-sm text-[#485B70]">Sri Chaitanya Institute, Vishakhapatnam</div>
+                            </div>
+                            <span class="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-[#485B70] self-start sm:self-center">2016</span>
+                        </div>
+
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <div>
+                                <div class="font-semibold text-[#1F2D3D] text-base">Secondary</div>
+                                <div class="text-sm text-[#485B70]">DAV Public School, Bhilai</div>
+                            </div>
+                            <span class="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#F8F6F1] border border-[#D6DFEA] text-[#485B70] self-start sm:self-center">2014</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="exp-item reveal">
-                    <div class="exp-date">Sep'21 - Jul'22</div>
-                    <div class="exp-title">
-                        <h3>Consultant</h3>
-                        <h4>Deloitte India | Analytics & Cognitive</h4>
-                    </div>
-                    <div class="exp-desc">
-                        <ul>
-                            <li>Project on data validation and data migration from MariaDB to RedShift database in AWS.</li>
-                            <li>Built a Recommender System for each customer using collaborative filtering on 1M+ rows.</li>
+                <!-- Leadership & Cloud Certifications (5 cols) -->
+                <div class="lg:col-span-5 space-y-6 reveal" style="transition-delay: 0.12s;">
+                    <!-- Leadership Card -->
+                    <div class="watercolor-card p-7">
+                        <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#5B7FA6] block mb-2">
+                            Mentorship &amp; Synergy
+                        </span>
+                        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1F2D3D] mb-4">
+                            Leadership
+                        </h3>
+                        <ul class="space-y-3 text-sm text-[#485B70]">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#3C587A] font-bold">✦</span>
+                                <span>Mentored new joiners, accelerating onboarding efficiency, enhancing analytical capability, and fostering a high-performance culture within the Credit &amp; Fraud Risk team.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#3C587A] font-bold">✦</span>
+                                <span>Supervised and guided intern's end-to-end analytics project, ensuring timely delivery, technical rigor, and alignment with business objectives.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#3C587A] font-bold">✦</span>
+                                <span>Led <strong>10+ cross-functional knowledge-sharing and upskilling sessions</strong>, driving collaboration and synergy between Strategy, Data Science, and Modelling teams.</span>
+                            </li>
                         </ul>
                     </div>
-                </div>
 
-                <div class="exp-item reveal">
-                    <div class="exp-date">Projects</div>
-                    <div class="exp-title">
-                        <h3>GenAI & Risk Scorecards</h3>
-                        <h4>LendingClub & Titan</h4>
-                    </div>
-                    <div class="exp-desc">
-                        <ul>
-                            <li><strong>Credit Risk PD Scorecard:</strong> Developing an end-to-end PD scorecard using Logistic Regression, WOE/IV analysis, and 300-850 scaling.</li>
-                            <li><strong>Financial RAG Pipeline:</strong> Developed a RAG pipeline over a 472-page annual report using MiniLM, FAISS, and FLAN-T5.</li>
-                        </ul>
+                    <!-- Certifications Card -->
+                    <div class="watercolor-card p-7">
+                        <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#5B7FA6] block mb-2">
+                            Cloud &amp; AI Credentials
+                        </span>
+                        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1F2D3D] mb-4">
+                            Certifications
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-[#F8F6F1] border border-[#D6DFEA]">
+                                <span class="w-8 h-8 rounded-lg bg-[#DCE6F2] text-[#243B5A] flex items-center justify-center font-mono-tech text-xs font-bold">AWS</span>
+                                <span class="text-sm font-medium text-[#1F2D3D]">AWS Certified Cloud Practitioner</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-[#F8F6F1] border border-[#D6DFEA]">
+                                <span class="w-8 h-8 rounded-lg bg-[#DCE6F2] text-[#243B5A] flex items-center justify-center font-mono-tech text-xs font-bold">AI</span>
+                                <span class="text-sm font-medium text-[#1F2D3D]">Azure AI-900 Fundamentals Practitioner</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
-    <!-- 8. FOOTER -->
-    <footer class="container">
-        <div>© 2024 Aditi Chandrakar. Let Data Decide.</div>
-        <div class="footer-links">
-            <a href="#">LinkedIn</a>
-            <a href="#">GitHub</a>
-            <a href="#">Certifications</a>
+    <!-- 8. CONTACT & GALLERY FOOTER -->
+    <footer id="contact" class="relative z-10 py-20 px-5 sm:px-8 border-t border-[#D6DFEA] bg-[#F8F6F1]">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <p class="font-handwritten text-3xl sm:text-4xl text-[#3C587A] mb-3">
+                “Go where you feel the most alive!”
+            </p>
+            <h2 class="font-serif-editorial text-4xl sm:text-5xl font-semibold text-[#1F2D3D] mb-4">
+                Let’s Connect on Risk &amp; Data Science
+            </h2>
+            <p class="text-sm sm:text-base text-[#485B70] max-w-xl mx-auto mb-9">
+                Open to conversations around Credit &amp; Fraud Risk Analytics, Machine Learning modeling, and GenAI risk applications.
+            </p>
+
+            <!-- Direct Contact & Profile Links -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+                <a href="mailto:aditichandrakar27@gmail.com" class="px-6 py-3.5 rounded-full bg-[#243B5A] text-white font-mono-tech text-xs uppercase tracking-wider hover:bg-[#3C587A] transition-colors shadow-sm">
+                    ✉ aditichandrakar27@gmail.com
+                </a>
+                <a href="tel:+918909273999" class="px-5 py-3.5 rounded-full bg-white border border-[#D6DFEA] text-[#243B5A] font-mono-tech text-xs hover:border-[#5B7FA6] transition-colors">
+                    ✆ +91 8909273999
+                </a>
+                <a href="https://www.linkedin.com/in/Aditi_Chandrakar" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full bg-white border border-[#D6DFEA] text-[#243B5A] font-mono-tech text-xs hover:border-[#5B7FA6] transition-colors">
+                    in / Aditi_Chandrakar
+                </a>
+                <a href="https://github.com/Aditi_Chandrakar_github" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full bg-white border border-[#D6DFEA] text-[#243B5A] font-mono-tech text-xs hover:border-[#5B7FA6] transition-colors">
+                    gh / Aditi_Chandrakar_github
+                </a>
+            </div>
+
+            <div class="pt-8 border-t border-[#D6DFEA] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-tech text-[#6E8299]">
+                <span>© 2025 ADITI CHANDRAKAR</span>
+                <span>CREDIT &amp; FRAUD RISK ANALYTICS · DATA SCIENCE</span>
+            </div>
         </div>
     </footer>
 
+    <!-- Interactive Script: Clipboard Helper, Scroll Reveal & Metric Counters -->
     <script>
-        // --- DYNAMIC COMPONENT 1: SCROLL REVEAL ANIMATION ---
-        const revealElements = document.querySelectorAll('.reveal');
+        // Clipboard copy helper using execCommand fallback for iFrame safety
+        function copyText(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(label || 'Copied to clipboard');
+            } catch (err) {
+                showToast(text);
+            }
+            document.body.removeChild(tempInput);
+        }
 
+        function showToast(message) {
+            const toast = document.getElementById('copy-toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2400);
+        }
+
+        // Smooth Scroll Reveal
+        const revealEls = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    // Optional: Unobserve after revealing to only animate once
-                    // revealObserver.unobserve(entry.target); 
+                    revealObserver.unobserve(entry.target);
                 }
             });
-        }, {
-            threshold: 0.15 // Trigger when 15% of element is visible
-        });
+        }, { threshold: 0.12 });
 
-        revealElements.forEach(el => revealObserver.observe(el));
+        revealEls.forEach((el) => revealObserver.observe(el));
 
-        // --- DYNAMIC COMPONENT 2: NUMBER COUNTER ANIMATION ---
-        const counters = document.querySelectorAll('.metric-number');
-        const speed = 200; // Lower is faster
-
-        const countObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        // Animated Metric Counters
+        const metricCounters = document.querySelectorAll('.metric-counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    const target = +entry.target.getAttribute('data-target');
-                    const updateCount = () => {
-                        const current = +entry.target.innerText;
-                        const inc = target / speed;
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    const duration = 900;
+                    const startTime = performance.now();
 
-                        if (current < target) {
-                            entry.target.innerText = Math.ceil(current + inc);
-                            setTimeout(updateCount, 10);
+                    function step(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = Math.round(eased * target);
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
                         } else {
-                            entry.target.innerText = target;
+                            el.textContent = target;
                         }
-                    };
-                    updateCount();
-                    countObserver.unobserve(entry.target); // Only run once
+                    }
+
+                    requestAnimationFrame(step);
+                    counterObserver.unobserve(el);
                 }
             });
-        }, { threshold: 0.5 });
+        }, { threshold: 0.4 });
 
-        counters.forEach(counter => countObserver.observe(counter));
+        metricCounters.forEach((counter) => counterObserver.observe(counter));
     </script>
 </body>
 </html>
